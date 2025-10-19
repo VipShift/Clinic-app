@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Админ панель</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Segoe UI", Roboto, sans-serif;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+        color: #fff;
+      }
+
+      h1 {
+        font-size: 26px;
+        margin-bottom: 20px;
+        background: linear-gradient(90deg, #00ffcc, #0099ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-align: center;
+        letter-spacing: 1px;
+      }
+
+      p {
+        margin-bottom: 20px;
+        color: #ccc;
+        font-size: 16px;
+        text-align: center;
+      }
+
+      table {
+        width: 100%;
+        max-width: 800px;
+        border-collapse: collapse;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(10px);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      table:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+      }
+
+      th,
+      td {
+        padding: 15px 20px;
+        text-align: left;
+      }
+
+      thead {
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      th {
+        font-weight: 600;
+        color: #fff;
+        font-size: 15px;
+      }
+
+      tbody tr {
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        transition: background 0.3s;
+      }
+
+      tbody tr:hover {
+        background: rgba(0, 209, 255, 0.1);
+      }
+
+      td {
+        font-size: 14px;
+        color: #eee;
+      }
+
+      @media (max-width: 480px) {
+        h1 {
+          font-size: 22px;
+        }
+
+        table {
+          font-size: 12px;
+        }
+
+        th,
+        td {
+          padding: 10px 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Админ панель</h1>
+    <p>Добро пожаловать в админ панель.</p>
+    <div
+      style="
+        width: 100%;
+        max-width: 800px;
+        margin-bottom: 15px;
+        text-align: right;
+      "
+    >
+      <a
+        href="/logout"
+        style="
+          padding: 8px 14px;
+          background: linear-gradient(135deg, #ff5555, #ff2222);
+          color: #fff;
+          border-radius: 8px;
+          text-decoration: none;
+          font-weight: 600;
+          transition: background 0.3s;
+        "
+        onmouseover="this.style.background='linear-gradient(135deg, #ff2222, #cc0000)'"
+        onmouseout="this.style.background='linear-gradient(135deg, #ff5555, #ff2222)'"
+      >
+        Выйти
+      </a>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ФИО</th>
+          <th>Телефон</th>
+          <th>Описание проблемы</th>
+          <th>Время подачи заявки</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% applications.forEach((application) => { %>
+        <tr>
+          <td><%= application.fullname %></td>
+          <td><%= application.phone %></td>
+          <td><%= application.problem %></td>
+          <td><%= application.time %></td>
+        </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </body>
+</html>
